@@ -1,5 +1,11 @@
 const TOKEN_KEY = 'stm_token';
 const USER_KEY = 'stm_user';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+function buildApiUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path}`;
+}
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
@@ -38,7 +44,7 @@ export async function apiRequest(path, options = {}) {
     ...(options.headers || {}),
   };
 
-  const res = await fetch(path, {
+  const res = await fetch(buildApiUrl(path), {
     ...options,
     headers,
     body:
@@ -64,7 +70,7 @@ export async function apiRequest(path, options = {}) {
 
 export function getDownloadUrl(submissionId) {
   const token = encodeURIComponent(getToken());
-  return `/api/submissions/${submissionId}/download?token=${token}`;
+  return buildApiUrl(`/api/submissions/${submissionId}/download?token=${token}`);
 }
 
 export function formatDate(dateStr) {

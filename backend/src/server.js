@@ -15,9 +15,15 @@ const dashboardRoutes = require('./routes/dashboard');
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 
+const allowedOrigins = process.env.CLIENT_ORIGIN
+  ? process.env.CLIENT_ORIGIN.split(',')
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  : true;
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN ? process.env.CLIENT_ORIGIN.split(',') : true,
+    origin: allowedOrigins,
     credentials: true,
   })
 );
