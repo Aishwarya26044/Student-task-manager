@@ -1,0 +1,7 @@
+Student Task Manager System - Sample Submission
+Student: Apoorva Anand Sindagi (2501174)
+Assignment: Use Case & Workflow Diagrams (CS203)
+
+Actors: Student, Admin
+Student use cases: Login/Register, Maintain Profile, View Subjects, View Assignments, Submit Assignments, View Status.
+Admin use cases: Login/Register, Maintain Profile, Manage Subjects, Manage Assignments, Review Submissions (Accept/Decline with Remarks).

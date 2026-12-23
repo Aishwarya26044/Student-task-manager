@@ -1,0 +1,11 @@
+Student Task Manager System - Sample Submission
+Student: Aishwarya Anand Shinde (2501165)
+Assignment: ER Diagram & Normalization Report (CS201)
+Status: Submitted for review
+
+Tables normalized to 3NF:
+1. users (user_id PK, roll_number, full_name, email, password, role)
+2. subjects (subject_id PK, subject_name, subject_code, created_by FK)
+3. student_subjects (id PK, student_id FK, subject_id FK)
+4. assignments (assignment_id PK, subject_id FK, title, description, due_date)
+5. submissions (submission_id PK, assignment_id FK, student_id FK, status, remarks)
